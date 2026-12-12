@@ -9,7 +9,8 @@ OpporTune puts every campus update in one place and shows each student only what
 - **Placements** visible only to final-year students, and only for drives they are eligible for. Students apply inside the app instead of filling forms and emailing resumes.
 - **Verified admins**: the placement cell, departments and clubs post with a public profile, so students know every post is genuine.
 
-**Live demo:** _add your Render link here_
+**Live demo:** https://opportune-w329.onrender.com/
+Log in with any demo account on the login page (password: `demo@1234`). The first visit can take about a minute while the free server wakes up.
 
 ![Browse page](screenshots/browse.png)
 
