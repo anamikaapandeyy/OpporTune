@@ -1,141 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Opportunity Details</title>
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>  
-    <header>
-      <nav class="navbar">
-        <a href="index.html" class="nav-logo">OpportunityBoard</a>
-        <ul class="nav-links">
-          <li><a href="index.html">Browse</a></li>
-          <li><a href="post-opportunity.html">Post</a></li>
-          <li><a href="login.html">Login</a></li>
-          <li><a href="signup.html" class="btn-primary">Sign Up</a></li>
-        </ul>
-      </nav>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opportunity Details | OpporTune</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="details">
+    <header id="site-header"></header>
 
-    
     <main class="page-wrapper">
-
-      
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
+        <a href="index.html">Browse</a>
         <span class="breadcrumb-sep">/</span>
-        <span class="breadcrumb-current">Opportunity Details</span>
+        <span class="breadcrumb-current" id="crumb">Opportunity</span>
       </nav>
 
-      <article class="details-layout">
-
-       
-        <section class="details-main">
-
-         
-          <span class="badge badge--hackathon">Hackathon</span>
-          <h1 class="details-title">Smart India Hackathon 2025</h1>
-
-          <div class="details-meta">
-            <span class="meta-item">
-              <strong>Posted by:</strong> Ministry of Education, India
-            </span>
-            <span class="meta-sep">·</span>
-            <span class="meta-item">
-              <strong>Posted on:</strong> June 1, 2025
-            </span>
-          </div>
-
-        
-          <section class="details-description">
-            <h2>About This Opportunity</h2>
-            <p>
-              Smart India Hackathon (SIH) is a nationwide initiative to provide students with a
-              platform to solve pressing problems faced by our country. It encourages out-of-the-box
-              thinking and innovation, bringing together some of the brightest young minds across
-              every technical and non-technical field in India.
-            </p>
-            <p>
-              Participating teams of up to six members will work intensively over 36 hours to build
-              a functional prototype that addresses a real-world problem statement provided by
-              government ministries, departments, and industries. Mentors from IITs and leading
-              companies will be on-site to guide teams throughout the hackathon.
-            </p>
-            <p>
-              Winners are awarded cash prizes, certificates of excellence, and direct visibility
-              with industry recruiters who serve as judges. Past participants have gone on to secure
-              internships, pre-placement offers, and even seed funding for their ideas.
-            </p>
-            <p>
-              Registration is open to undergraduate and postgraduate students from any recognized
-              college or university in India. Teams must register through their institution's nodal
-              centre before the deadline.
-            </p>
-          </section>
-
-        </section>
-
-        
-        <aside class="details-sidebar">
-
-          
-          <a href="#" class="btn-apply" role="button">Apply Now →</a>
-
-          
-          <div class="quick-info-card">
-            <h3>Quick Info</h3>
-            <ul class="quick-info-list">
-
-              <li class="quick-info-item">
-                <span class="info-label">📍 Location</span>
-                <span class="info-value">Multiple Cities, India (On-site)</span>
-              </li>
-
-              <li class="quick-info-item">
-                <span class="info-label">🏆 Prize</span>
-                <span class="info-value">₹1,00,000 per winning team</span>
-              </li>
-
-              <li class="quick-info-item">
-                <span class="info-label">🎓 Eligibility</span>
-                <span class="info-value">UG / PG students from any recognised Indian college</span>
-              </li>
-
-              <li class="quick-info-item">
-                <span class="info-label">📅 Deadline</span>
-                <span class="info-value">August 15, 2025</span>
-              </li>
-
-              <li class="quick-info-item">
-                <span class="info-label">👥 Team Size</span>
-                <span class="info-value">2 – 6 members</span>
-              </li>
-
-              <li class="quick-info-item">
-                <span class="info-label">🗓️ Duration</span>
-                <span class="info-value">36 hours (in-person)</span>
-              </li>
-
-            </ul>
-          </div>
-
-          <div class="sidebar-actions">
-            <button class="btn-secondary btn-full" type="button">🔖 Save</button>
-            <button class="btn-secondary btn-full" type="button">🔗 Share</button>
-          </div>
-
-        </aside>
-
+      <article class="details-layout" id="details">
+        <p class="loading">Loading…</p>
       </article>
-
     </main>
 
-    
-    <footer class="site-footer">
-      <p>&copy; OpporTune. Built for students, by students.</p>
-    </footer>
-    
-</body>
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/details.js"></script>
+  </body>
 </html>

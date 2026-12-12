@@ -3,132 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign Up | OpportunityBoard</title>
+    <title>Student Sign Up | OpporTune</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
+  <body data-page="signup">
+    <header id="site-header"></header>
 
-    
-    <header>
-      <nav class="navbar">
-        <a href="index.html" class="nav-logo">OpportunityBoard</a>
-        <ul class="nav-links">
-          <li><a href="index.html">Browse</a></li>
-          <li><a href="post-opportunity.html">Post</a></li>
-          <li><a href="login.html">Login</a></li>
-          <li><a href="signup.html" class="btn-primary active">Sign Up</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    
     <main class="page-wrapper auth-page">
-
-      <section class="auth-card">
-
+      <section class="auth-card auth-card--wide">
         <div class="auth-header">
-          <h1>Create your account</h1>
-          <p>Join thousands of students discovering opportunities every day.</p>
+          <h1>Create your student account</h1>
+          <p>Register with your roll number. Your account follows your programme and is
+            closed automatically when your degree ends.</p>
         </div>
 
-        <form class="auth-form" action="#" method="POST" novalidate>
+        <form class="auth-form" id="signupForm" novalidate>
+          <p class="form-error" id="formError" hidden></p>
 
-          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="su-name">Full name <span class="required">*</span></label>
+              <input type="text" id="su-name" name="name" placeholder="Riya Sharma" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="su-roll">Roll number <span class="required">*</span></label>
+              <input type="text" id="su-roll" name="roll_no" placeholder="e.g. NB24CSE101" required />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label for="signup-name">Full Name <span class="required">*</span></label>
-            <input
-              type="text"
-              id="signup-name"
-              name="full_name"
-              placeholder="Riya Sharma"
-              autocomplete="name"
-              required
-            />
-            
+            <label for="su-email">College email <span class="required">*</span></label>
+            <input type="email" id="su-email" name="email" placeholder="you@student.northbridge.edu" autocomplete="email" required />
           </div>
-          
 
-          
-          <div class="form-group">
-            <label for="signup-email">Email address <span class="required">*</span></label>
-            <input
-              type="email"
-              id="signup-email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required
-            />
-            
+          <div class="form-row">
+            <div class="form-group">
+              <label for="su-programme">Programme <span class="required">*</span></label>
+              <select id="su-programme" name="programme" required></select>
+            </div>
+            <div class="form-group">
+              <label for="su-department">Department <span class="required">*</span></label>
+              <select id="su-department" name="department" required></select>
+            </div>
           </div>
-          
 
-          
-          <div class="form-group">
-            <label for="signup-password">Password <span class="required">*</span></label>
-            <input
-              type="password"
-              id="signup-password"
-              name="password"
-              placeholder="Min. 8 characters"
-              autocomplete="new-password"
-              required
-              minlength="8"
-            />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="su-year">Admission year <span class="required">*</span></label>
+              <select id="su-year" name="admission_year" required></select>
+            </div>
+            <div class="form-group">
+              <label for="su-cgpa">Current CGPA <span class="required">*</span></label>
+              <input type="number" id="su-cgpa" name="cgpa" min="0" max="10" step="0.01" placeholder="e.g. 7.8" required />
+            </div>
           </div>
-         
+          <p class="field-hint" id="yearHint"></p>
 
-          
-          <div class="form-group">
-            <label for="signup-confirm">Confirm Password <span class="required">*</span></label>
-            <input
-              type="password"
-              id="signup-confirm"
-              name="confirm_password"
-              placeholder="Re-enter your password"
-              autocomplete="new-password"
-              required
-            />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="su-password">Password <span class="required">*</span></label>
+              <input type="password" id="su-password" name="password" placeholder="Min. 8 characters" autocomplete="new-password" required />
+            </div>
+            <div class="form-group">
+              <label for="su-confirm">Confirm password <span class="required">*</span></label>
+              <input type="password" id="su-confirm" name="confirm" placeholder="Re-enter password" autocomplete="new-password" required />
+            </div>
           </div>
-          
 
-          
-          <div class="form-group form-group--checkbox">
-            <input type="checkbox" id="signup-terms" name="terms" required />
-            <label for="signup-terms">
-              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
-            </label>
-          </div>
-          
-
-          <button type="submit" class="btn-primary btn-full">Create Account</button>
-
+          <button type="submit" class="btn-primary btn-full" id="signupBtn">Create Account</button>
         </form>
 
-        
-        <div class="auth-divider">
-          <span>or</span>
-        </div>
-
-        
-        <button type="button" class="btn-oauth btn-full">
-          Continue with Google
-        </button>
-
-        
-        <p class="auth-switch">
-          Already have an account?
-          <a href="login.html">Log in here</a>
-        </p>
-
+        <p class="auth-switch">Already registered? <a href="login.html">Log in here</a></p>
+        <p class="auth-switch auth-switch--small">Admins are added by the college and cannot sign up here.</p>
       </section>
-
     </main>
 
-    
-    <footer class="site-footer">
-      <p>&copy;  OpporTune. Built for students, by students.</p>
-    </footer>
+    <footer class="site-footer" id="site-footer"></footer>
 
+    <script src="js/app.js"></script>
+    <script src="js/signup.js"></script>
   </body>
 </html>

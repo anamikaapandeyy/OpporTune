@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placements | OpporTune</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="placements">
+    <header id="site-header"></header>
+
+    <section class="page-hero">
+      <h1>Campus Placements</h1>
+      <p class="hero-subtitle" id="heroText">Drives you're eligible for, with one-click applications.</p>
+    </section>
+
+    <main class="page-wrapper narrow-page">
+
+      <!-- Admins only: announce a company visiting campus -->
+      <section class="panel" id="drivePanel" hidden>
+        <h2 class="panel-title">Post a placement drive</h2>
+        <form id="driveForm" novalidate>
+          <p class="form-error" id="formError" hidden></p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="d-company">Company <span class="required">*</span></label>
+              <input type="text" id="d-company" name="company" placeholder="e.g. Nimbus Systems" required />
+            </div>
+            <div class="form-group">
+              <label for="d-role">Role <span class="required">*</span></label>
+              <input type="text" id="d-role" name="role" placeholder="e.g. Software Engineer" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="d-ctc">CTC <span class="required">*</span></label>
+              <input type="text" id="d-ctc" name="ctc" placeholder="e.g. Rs. 8.5 LPA" required />
+            </div>
+            <div class="form-group">
+              <label for="d-location">Location</label>
+              <input type="text" id="d-location" name="location" placeholder="e.g. Bengaluru" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="d-description">Selection process and details <span class="required">*</span></label>
+            <textarea id="d-description" name="description" rows="3" placeholder="Rounds, role details, documents needed" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="d-deadline">Apply by <span class="required">*</span></label>
+              <input type="date" id="d-deadline" name="deadline" required />
+            </div>
+            <div class="form-group">
+              <label for="d-cgpa">Minimum CGPA</label>
+              <input type="number" id="d-cgpa" name="min_cgpa" min="0" max="10" step="0.1" value="0" />
+            </div>
+          </div>
+          <fieldset class="check-group">
+            <legend>Eligible programmes <span class="legend-hint">(none ticked = all)</span></legend>
+            <div class="check-grid" id="progChecks"></div>
+          </fieldset>
+          <fieldset class="check-group">
+            <legend>Eligible departments <span class="legend-hint">(none ticked = all)</span></legend>
+            <div class="check-grid" id="deptChecks"></div>
+          </fieldset>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Publish Drive</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="driveList" class="drive-list"><p class="loading">Loading…</p></section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/placements.js"></script>
+  </body>
+</html>

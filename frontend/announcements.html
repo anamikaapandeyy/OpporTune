@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Announcements | OpporTune</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="announcements">
+    <header id="site-header"></header>
+
+    <section class="page-hero">
+      <h1>Announcements</h1>
+      <p class="hero-subtitle" id="heroText">Notices meant for you, by department and year.</p>
+    </section>
+
+    <main class="page-wrapper narrow-page">
+
+      <!-- Admins only: post a targeted announcement -->
+      <section class="panel" id="postPanel" hidden>
+        <h2 class="panel-title">Post an announcement</h2>
+        <form id="annForm" novalidate>
+          <p class="form-error" id="formError" hidden></p>
+          <div class="form-group">
+            <label for="ann-title">Title <span class="required">*</span></label>
+            <input type="text" id="ann-title" name="title" placeholder="e.g. Lab exam schedule" required />
+          </div>
+          <div class="form-group">
+            <label for="ann-body">Message <span class="required">*</span></label>
+            <textarea id="ann-body" name="body" rows="4" placeholder="Write the full notice" required></textarea>
+          </div>
+          <fieldset class="check-group">
+            <legend>Departments <span class="legend-hint">(leave all unticked for everyone)</span></legend>
+            <div class="check-grid" id="deptChecks"></div>
+          </fieldset>
+          <fieldset class="check-group">
+            <legend>Years <span class="legend-hint">(leave all unticked for every year)</span></legend>
+            <div class="check-grid" id="yearChecks"></div>
+          </fieldset>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="annSubmit">Publish</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Admins only: check who a notice reaches -->
+      <section class="toolbar toolbar--inline" id="adminFilters" hidden>
+        <select id="filterDept" aria-label="Department"><option value="">All departments</option></select>
+        <select id="filterYear" aria-label="Year">
+          <option value="">All years</option>
+          <option value="1">Year 1</option><option value="2">Year 2</option>
+          <option value="3">Year 3</option><option value="4">Year 4</option>
+        </select>
+      </section>
+
+      <section id="annList" class="ann-list"><p class="loading">Loading…</p></section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/announcements.js"></script>
+  </body>
+</html>

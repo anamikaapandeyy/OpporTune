@@ -3,22 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Opportunity</title>
+    <title>Post an Opportunity | OpporTune</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-    <header>
-      <nav class="navbar">
-        <a href="index.html" class="nav-logo">OpportunityBoard</a>
-        <ul class="nav-links">
-          <li><a href="index.html">Browse</a></li>
-          <li><a href="post-opportunity.html" class="active">Post</a></li>
-          <li><a href="login.html">Login</a></li>
-          <li><a href="signup.html" class="btn-primary">Sign Up</a></li>
-          <li><a href="saved.html">Login</a></li>
-        </ul>
-      </nav>
-    </header>
+<body data-page="post">
+    <header id="site-header"></header>
 
     
 
@@ -26,16 +15,15 @@
     <main class="page-wrapper">
       <section class="form-section">
         <div class="form-header">
-          <h1>Post an Opportunity</h1>
+          <h1 id="formTitle">Post an Opportunity</h1>
           <p class="form-subtitle">
-
-            Share a hackathon, internship, or event with the community.
-            Fill in the details below and hit publish.
-
+            Share a hackathon, internship or event with students. Students apply
+            right here on OpporTune, and their applications appear on the opportunity page for you.
           </p>
         </div>
 
-        <form class="opportunity-form" action="#" method="POST" novalidate>
+        <form class="opportunity-form" id="oppForm" novalidate>
+          <p class="form-error" id="formError" hidden></p>
           <div class="form-group">
             <label for="opp-title">Opportunity Title <span class="required">*</span></label>
             <input
@@ -43,12 +31,17 @@
               type="text"
               id="opp-title"
               name="title"
-              placeholder="e.g. Google Summer of Code 2025"
+              placeholder="e.g. Summer Software Engineering Internship"
               required
 
             />
           </div>
           
+
+          <div class="form-group">
+            <label for="opp-organizer">Organiser / Company <span class="required">*</span></label>
+            <input type="text" id="opp-organizer" name="organizer" placeholder="e.g. Coding Club or Nimbus Systems" required />
+          </div>
 
           <div class="form-group">
 
@@ -133,14 +126,13 @@
           </div>
 
           <div class="form-group">
-            <label for="opp-link">Application Link <span class="required">*</span></label>
+            <label for="opp-link">Official page link (optional)</label>
             <input
 
               type="url"
               id="opp-link"
-              name="application_link"
-              placeholder="https://example.com/apply"
-              required
+              name="link"
+              placeholder="Only if there is an external page, e.g. https://…"
 
             />
           </div>
@@ -149,17 +141,16 @@
           <div class="form-actions">
             <a href="index.html" class="btn-secondary">Cancel</a>
             
-            <button type="submit" class="btn-primary">Publish Opportunity</button>
+            <button type="submit" class="btn-primary" id="submitBtn">Publish Opportunity</button>
           </div>
           
         </form>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>&copy;  OpporTune. Built for students, by students.</p>
-    </footer>
+    <footer class="site-footer" id="site-footer"></footer>
 
-
-</body>
+    <script src="js/app.js"></script>
+    <script src="js/post.js"></script>
+  </body>
 </html>
