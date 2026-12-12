@@ -27,9 +27,16 @@ function applySection(o, user) {
   const isInternship = o.category === "internship";
   return `
     <div class="applying-as">
-      <span class="label">Applying as</span>
-      <strong>${esc(user.name)}</strong> · ${esc(user.roll_no)} · ${esc(user.programme)} ${esc(user.department)},
-      year ${user.year_of_study} · CGPA ${user.cgpa}
+      <p class="applying-title">Your details (sent with this application)</p>
+      <dl class="applying-grid">
+        <div><dt>Name</dt><dd>${esc(user.name)}</dd></div>
+        <div><dt>Roll no</dt><dd>${esc(user.roll_no)}</dd></div>
+        <div><dt>Year</dt><dd>Year ${user.year_of_study}</dd></div>
+        <div><dt>Programme</dt><dd>${esc(user.programme)} ${esc(user.department)}</dd></div>
+        <div><dt>CGPA</dt><dd>${user.cgpa}</dd></div>
+        <div class="applying-wide"><dt>Email</dt><dd>${esc(user.email)}</dd></div>
+      </dl>
+      <p class="applying-note">These come from your profile and can't be edited here.</p>
     </div>
     <form id="applyForm" class="apply-panel-form" novalidate>
       <p class="form-error" id="applyError" hidden></p>
